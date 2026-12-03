@@ -155,6 +155,11 @@ export type Project = {
   tags?: string[];
   /** A real screenshot of the product, shown in a window on the homepage card. */
   preview?: Img & { width: number; height: number };
+  /**
+   * Hide the project everywhere on the site (grids, outcome cards, service page
+   * case studies, its /work page). Delete the line to show it again.
+   */
+  hidden?: boolean;
 };
 
 /** Per-page metadata. Feeds the Next.js `metadata` export. */

@@ -67,6 +67,7 @@ export const projectsShowcase = {
     },
     {
       slug: "umr",
+      hidden: true, // Hidden on 2026-12-04 at Muhammad's request; delete this line to show it again.
       name: "Ultra Modern Rails",
       tagline: "A Shopify quote form wired into GoHighLevel, Slack and a website chat for a railing manufacturer",
       description:
@@ -80,6 +81,7 @@ export const projectsShowcase = {
     },
     {
       slug: "dentavanta",
+      hidden: true, // Hidden on 2026-12-04 at Muhammad's request; delete this line to show it again.
       name: "Dentavanta",
       tagline: "A growth platform for dental practices: leads, AI phone agents and automations on a security first AWS backend",
       description:
@@ -93,6 +95,17 @@ export const projectsShowcase = {
     },
   ] as Project[],
 };
+
+// Hidden projects (umr, dentavanta) are also left out of the chat assistant's
+// content/knowledge.md "Case studies" paragraph. When showing one again, add it
+// back there too: "Ultra Modern Rails (Shopify quote form into GoHighLevel, Slack
+// and a website chat, a client build)", "Dentavanta (dental practice growth
+// platform, a client build, pre-launch)".
+/** Projects shown on the site: everything without `hidden: true`. Use this, never `projectsShowcase.items`, in pages. */
+export const visibleProjects: Project[] = projectsShowcase.items.filter((p) => !p.hidden);
+
+/** True when a /work/<slug> link points at a hidden (or unknown) project. */
+export const isProjectHidden = (slug: string) => !visibleProjects.some((p) => p.slug === slug);
 
 export const projectDetailCta = {
   heading: { title: "Want something like this running for your business" } as SectionHeading,

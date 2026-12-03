@@ -22,7 +22,7 @@ import { ProjectsShowcase } from "@/components/sections/projects/projects-showca
 import { BreadcrumbJsonLd } from "@/components/seo/breadcrumb-jsonld";
 import { servicePages, servicePageBySlug, servicePageLabels } from "@/content/service-pages";
 import { serviceExtras } from "@/content/service-extras";
-import { projectsShowcase } from "@/content/projects";
+import { visibleProjects } from "@/content/projects";
 import { home } from "@/content/home";
 
 /**
@@ -73,7 +73,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   const gradient = toneGradient(tone);
   const extra = serviceExtras[page.slug];
   const faqs = [...page.faq.items, ...(extra?.moreFaq ?? [])];
-  const cases = page.caseStudies.map((slug) => projectsShowcase.items.find((p) => p.slug === slug)).filter((p) => p !== undefined);
+  const cases = page.caseStudies.map((slug) => visibleProjects.find((p) => p.slug === slug)).filter((p) => p !== undefined);
   const visual = <ServiceVisual slug={page.slug} />;
   const faqJsonLd = {
     "@context": "https://schema.org",

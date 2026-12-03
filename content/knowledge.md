@@ -94,10 +94,8 @@ not claim HIPAA, PCI, SOC 2, ISO or any other certification.
 
 Real systems you can click through on the site: Corvinn (Growtk's own field
 service platform), Yetti (AI front desk and bookings), Jerry's (POS, website
-and self-posting brand for a fast food kitchen), AutoTalent (AI job search
-assistant), Ultra Modern Rails (Shopify quote form into GoHighLevel, Slack and
-a website chat, a client build) and Dentavanta (dental practice growth
-platform, a client build, pre-launch).
+and self-posting brand for a fast food kitchen) and AutoTalent (AI job search
+assistant).
 
 ## Pricing
 

@@ -17,7 +17,7 @@ import { ProjectsShowcase } from "@/components/sections/projects/projects-showca
 import { Faq03 } from "@/components/sections/faq/faq-03";
 import { Cta12 } from "@/components/sections/cta/cta-12";
 import { home } from "@/content/home";
-import { projectsShowcase } from "@/content/projects";
+import { isProjectHidden, projectsShowcase, visibleProjects } from "@/content/projects";
 
 export const metadata: Metadata = { title: home.meta.title, description: home.meta.description };
 
@@ -111,9 +111,9 @@ export default function Home() {
         </div>
       </section>
 
-      <ProjectsShowcase heading={projectsShowcase.heading} items={projectsShowcase.items} />
+      <ProjectsShowcase heading={projectsShowcase.heading} items={visibleProjects} />
 
-      <OutcomeSpotlight heading={home.testimonials.heading} items={home.testimonials.items} />
+      <OutcomeSpotlight heading={home.testimonials.heading} items={home.testimonials.items.filter((o) => !o.cta?.href?.startsWith("/work/") || !isProjectHidden(o.cta.href.slice("/work/".length)))} />
 
       <SolutionsStack heading={home.capabilities.heading} items={home.capabilities.items} counterOf={home.capabilities.counterOf} />
 
