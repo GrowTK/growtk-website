@@ -104,7 +104,7 @@ export const projectsShowcase = {
 /** Projects shown on the site: everything without `hidden: true`. Use this, never `projectsShowcase.items`, in pages. */
 export const visibleProjects: Project[] = projectsShowcase.items.filter((p) => !p.hidden);
 
-/** True when a /work/<slug> link points at a hidden (or unknown) project. */
+/** True when a /work/<slug> link points at a hidden (or unknown) project. Hidden pages still load by direct link. */
 export const isProjectHidden = (slug: string) => !visibleProjects.some((p) => p.slug === slug);
 
 export const projectDetailCta = {
