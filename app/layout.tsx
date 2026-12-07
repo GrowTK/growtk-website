@@ -3,7 +3,7 @@ import "./globals.css";
 import { brand } from "@/brand.config";
 import { ThemeScript } from "@/components/theme-provider";
 import { SiteChrome } from "@/components/site-chrome";
-import { GoogleAnalytics } from "@/components/seo/google-analytics";
+import { GoogleAnalytics, GoogleTagManagerNoScript } from "@/components/seo/google-analytics";
 
 const siteUrl = `https://${brand.domain}`;
 
@@ -57,6 +57,7 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col bg-background text-foreground antialiased">
+        <GoogleTagManagerNoScript />
         <SiteChrome>{children}</SiteChrome>
         <GoogleAnalytics />
       </body>
