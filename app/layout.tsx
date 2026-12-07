@@ -3,6 +3,7 @@ import "./globals.css";
 import { brand } from "@/brand.config";
 import { ThemeScript } from "@/components/theme-provider";
 import { SiteChrome } from "@/components/site-chrome";
+import { GoogleAnalytics } from "@/components/seo/google-analytics";
 
 const siteUrl = `https://${brand.domain}`;
 
@@ -14,6 +15,8 @@ export const metadata: Metadata = {
   },
   description: brand.description,
   applicationName: brand.name,
+  // Every page is canonical to its own URL on the www host ("./" resolves per route).
+  alternates: { canonical: "./" },
   openGraph: {
     title: brand.name,
     description: brand.description,
@@ -55,6 +58,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-full flex flex-col bg-background text-foreground antialiased">
         <SiteChrome>{children}</SiteChrome>
+        <GoogleAnalytics />
       </body>
     </html>
   );

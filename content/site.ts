@@ -79,6 +79,7 @@ export const site = {
       ],
     },
     { label: "Case studies", href: "/case-studies" },
+    { label: "Blog", href: "/blog" },
     {
       label: "Company",
       href: "/about",
@@ -154,6 +155,7 @@ export const site = {
           { label: "Technology", href: "/technology" },
           { label: "Careers", href: "/careers" },
           { label: "Case studies", href: "/case-studies" },
+          { label: "Blog", href: "/blog" },
           { label: "How we work", href: "/process" },
           { label: "Contact", href: "/contact" },
           { label: "Groowt", href: "/groowt" },

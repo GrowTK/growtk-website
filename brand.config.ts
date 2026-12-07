@@ -22,8 +22,12 @@ export const brand = {
   description:
     "Growtk runs customer operations AI first: contact center, customer and technical support, lead generation, sales support and back office, with a person on every escalation.",
 
-  /** Production domain, no protocol. Only used for metadataBase + canonical URLs. */
-  domain: "growtk.co",
+  /**
+   * Production host, no protocol. Only used for metadataBase, canonical URLs, the sitemap
+   * and robots. It is the www host because that is the one Vercel serves; growtk.co
+   * redirects to it, so canonicals and the sitemap must point here, not at the redirect.
+   */
+  domain: "www.growtk.co",
 
   /** Theme. Run `npm run brand` after editing. */
   theme: {
